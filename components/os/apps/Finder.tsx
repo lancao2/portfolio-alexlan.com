@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Window } from "../Window";
 import { ChevronLeft, ChevronRight, Folder, FileText, Search, Cloud, Loader2 } from "lucide-react";
 import { useSession } from "next-auth/react";
+import { useOS } from "@/contexts/OSContext";
 
 // --- Sistema de Arquivos Virtual ---
 type FileType = "folder" | "file";
@@ -14,6 +15,8 @@ interface FileNode {
   type: FileType;
   parentId: string | null;
   content?: string;
+  appId?: string;
+  url?: string;
 }
 
 const mockFileSystem: FileNode[] = [
@@ -24,13 +27,16 @@ const mockFileSystem: FileNode[] = [
   { id: "imagens", name: "Imagens", type: "folder", parentId: "root" },
   
   // Arquivos em Projetos
-  { id: "proj1", name: "Portfolio.txt", type: "file", parentId: "projetos", content: "Projeto de portfólio estilo macOS construído com Next.js, Tailwind e Framer Motion." },
-  { id: "proj2", name: "E-Commerce.txt", type: "file", parentId: "projetos", content: "Plataforma de vendas online com integração Stripe e painel administrativo completo." },
-  { id: "proj3", name: "Dashboard.txt", type: "file", parentId: "projetos", content: "Dashboard de análise de dados com gráficos em tempo real utilizando React." },
-  { id: "proj_folder", name: "Arquivos Antigos", type: "folder", parentId: "projetos" },
-
-  // Arquivos em Arquivos Antigos
-  { id: "old1", name: "Site_V1.txt", type: "file", parentId: "proj_folder", content: "Versão antiga do site feita em puro HTML/CSS." },
+  { id: "connect", name: "NatuHair Connect", type: "file", parentId: "projetos", appId: "natuhair", content: "Plataforma corporativa que idealizei e desenvolvi. Reúne comunicação, logística, comercial, TI e fluxos operacionais em uma interface única. Next.js, React, TypeScript, Prisma e SQL." },
+  { id: "stache", name: "NatuHair stache", type: "file", parentId: "projetos", appId: "stache", content: "Experiência desktop integrada ao Connect, com agenda, comunicação, agentes de IA e transferência de arquivos. Abra para assistir ao filme interativo original." },
+  { id: "commerce", name: "E-commerce NatuHair", type: "file", parentId: "projetos", content: "Projeto de e-commerce da NatuHair, separado da loja Avro Cosméticos." },
+  { id: "avro", name: "E-commerce Avro Cosméticos", type: "file", parentId: "projetos", appId: "avro", url: "https://avrocosmeticos.com.br", content: "Loja virtual B2C da Avro Cosméticos. Atuei na migração técnica e reformulação da experiência de compra, com foco em uma jornada mais clara e um visual minimalista." },
+  { id: "pdv", name: "NatuHair PDV", type: "file", parentId: "projetos", content: "Aplicativo de ponto de venda para o ecossistema NatuHair, desenvolvido com Tauri, React e TypeScript." },
+  { id: "notch", name: "NatuHair Notch Windows", type: "file", parentId: "projetos", content: "Aplicativo desktop para Windows que leva a interface do Connect ao topo da tela e reserva espaço para não cobrir janelas maximizadas." },
+  { id: "gnome", name: "Stache GNOME", type: "file", parentId: "projetos", content: "MVP multiplataforma de ilha dinâmica com Tauri 2, Vue 3 e TypeScript, incluindo integração com o espaço útil do GNOME." },
+  { id: "flow", name: "Windows Flow", type: "file", parentId: "projetos", content: "Prova de conceito para compartilhar mouse, teclado, área de transferência e arquivos entre PCs Windows na rede local. A validação com dois PCs ainda está pendente." },
+  { id: "workshop", name: "Workshop IA + Connect", type: "file", parentId: "projetos", content: "Apresentação interativa sobre agentes de IA e novidades reais do NatuHair Connect, construída em Next.js." },
+  { id: "portfolio", name: "Este portfólio", type: "file", parentId: "projetos", content: "Portfólio interativo em formato de desktop, desenvolvido com Next.js, React, Tailwind CSS e Framer Motion para apresentar projetos e trajetória." },
 
   // Arquivos em Downloads
   { id: "down1", name: "Curriculo_Alex.pdf", type: "file", parentId: "downloads", content: "[Conteúdo do PDF]" }
@@ -38,6 +44,7 @@ const mockFileSystem: FileNode[] = [
 
 export function Finder() {
   const { data: session } = useSession();
+  const { openApp } = useOS();
 
   // Navegação
   const [history, setHistory] = useState<string[]>(["projetos"]);
@@ -45,6 +52,7 @@ export function Finder() {
   
   // Estado de arquivo selecionado
   const [selectedFileId, setSelectedFileId] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
 
   // Estado do Google Drive
   const [driveFiles, setDriveFiles] = useState<FileNode[]>([]);
@@ -95,7 +103,7 @@ export function Finder() {
   const currentItems = (isDriveFolder
     ? driveFiles.filter(f => f.parentId === currentFolderId)
     : mockFileSystem.filter(f => f.parentId === currentFolderId)
-  ).sort((a, b) => {
+  ).filter(f => f.name.toLowerCase().includes(search.toLowerCase())).sort((a, b) => {
     // Primeiro ordena por tipo (pastas antes de arquivos)
     if (a.type !== b.type) {
       return a.type === "folder" ? -1 : 1;
@@ -137,6 +145,8 @@ export function Finder() {
       navigateTo(file.id);
     } else {
       setSelectedFileId(file.id);
+      if (file.appId) openApp(file.appId);
+      else if (file.url) window.open(file.url, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -177,6 +187,8 @@ export function Finder() {
             <input 
               type="text" 
               placeholder="Buscar" 
+                value={search}
+                onChange={e => setSearch(e.target.value)}
               className="pl-8 pr-3 py-1.5 text-sm bg-black/5 dark:bg-white/10 border border-transparent rounded-md focus:outline-none focus:border-blue-400 focus:bg-white dark:focus:bg-black transition-all w-48"
             />
           </div>
@@ -241,6 +253,10 @@ export function Finder() {
                       key={file.id} 
                       onClick={() => setSelectedFileId(file.id)}
                       onDoubleClick={() => handleDoubleClick(file)}
+                      onKeyDown={e => { if (e.key === "Enter") handleDoubleClick(file); }}
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`Abrir ${file.name}`}
                       className={`flex flex-col items-center gap-1 cursor-pointer p-2 rounded-lg transition-colors w-[80px] ${
                         selectedFileId === file.id ? 'bg-blue-500/20 ring-1 ring-blue-500/50' : 'hover:bg-black/5 dark:hover:bg-white/5'
                       }`}
@@ -279,6 +295,8 @@ export function Finder() {
                 <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 break-words">
                   {selectedFile.content}
                 </p>
+                {selectedFile.appId && <button onClick={() => openApp(selectedFile.appId!)} className="mt-4 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-500">Abrir projeto</button>}
+                {selectedFile.url && <a href={selectedFile.url} target="_blank" rel="noopener noreferrer" className="mt-2 rounded-lg border border-blue-500 px-3 py-2 text-center text-sm font-semibold text-blue-600 hover:bg-blue-500/10">Visitar site</a>}
               </div>
             )}
           </div>

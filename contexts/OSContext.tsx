@@ -54,7 +54,9 @@ export const appRegistry: Record<string, AppData> = {
   resume: { id: "resume", title: "Currículo.pdf", menus: ["Pré-visualização", "Arquivo", "Editar", "Visualizar", "Ir", "Ferramentas", "Janela", "Ajuda"], iconSrc: "https://upload.wikimedia.org/wikipedia/commons/8/87/PDF_file_icon.svg" },
   "about-site": { id: "about-site", title: "Sobre este Site", menus: ["Arquivo", "Janela", "Ajuda"], iconSrc: "https://github.com/lancao2.png" },
   natuhair: { id: "natuhair", title: "Natuhair Connect", menus: ["App", "Editar", "Visualizar", "Ajuda"], iconSrc: "/icons/natuhair.png" },
+  stache: { id: "stache", title: "NatuHair stache", menus: ["App", "Visualizar", "Ajuda"], iconSrc: "/stache-film/app-icon.png" },
   holystreaks: { id: "holystreaks", title: "HolyStreaks", menus: ["Arquivo", "Editar", "Visualizar", "Janela", "Ajuda"], iconSrc: "/icons/holyStreakes.png" },
+  avro: { id: "avro", title: "Avro Cosméticos", menus: ["Arquivo", "Visualizar", "Janela", "Ajuda"], iconSrc: "/icons/avro.png" },
   preferences: { id: "preferences", title: "Ajustes do Sistema", menus: ["Ajustes", "Arquivo", "Editar", "Visualizar", "Janela", "Ajuda"], iconSrc: "/icons/Sattings.png" },
   portfolio: { id: "portfolio", title: "Portfólio", menus: ["Arquivo", "Editar", "Visualizar", "Janela", "Ajuda"], iconSrc: "/icon-dark.png" }, // Desktop base
 };
@@ -87,6 +89,10 @@ export function OSProvider({ children }: { children: ReactNode }) {
   };
 
   const openApp = (id: string) => {
+    if (id === "avro") {
+      window.open("https://avrocosmeticos.com.br/", "_blank", "noopener,noreferrer");
+      return;
+    }
     if (!openApps.includes(id)) {
       setOpenApps((prev) => [...prev, id]);
     }

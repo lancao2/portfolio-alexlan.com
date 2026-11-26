@@ -77,8 +77,10 @@ export function Launchpad() {
                   <div className={`relative flex items-center justify-center
                     ${app.iconSrc.includes("github") ? "w-[68px] h-[68px] rounded-full overflow-hidden border-2 border-white/20" : ""}
                     ${app.id === "natuhair" ? "w-[68px] h-[68px] bg-white rounded-[1.2rem] shadow-lg p-2" : ""}
+                    ${app.id === "stache" ? "w-[68px] h-[68px]" : ""}
+                    ${app.id === "avro" ? "w-[68px] h-[68px] bg-white rounded-[1.2rem] shadow-lg" : ""}
                     ${app.id === "holystreaks" ? "w-[62px] h-[62px] bg-white rounded-[1.3rem] shadow-lg p-1.5 border border-white/20" : ""}
-                    ${!app.iconSrc.includes("github") && app.id !== "natuhair" && app.id !== "holystreaks" ? "w-full h-full" : ""}
+                    ${!app.iconSrc.includes("github") && app.id !== "natuhair" && app.id !== "stache" && app.id !== "avro" && app.id !== "holystreaks" ? "w-full h-full" : ""}
                   `}>
                     <Image 
                       src={app.iconSrc} 
@@ -87,8 +89,8 @@ export function Launchpad() {
                       className={`object-contain transition-all
                         ${app.iconSrc.includes("github") ? "object-cover scale-100" : ""}
                         ${app.id === "holystreaks" ? "scale-[0.9] rounded-[1rem]" : ""}
-                        ${app.id === "natuhair" || app.id === "resume" ? "scale-[0.8]" : ""}
-                        ${app.id !== "holystreaks" && app.id !== "natuhair" && app.id !== "resume" ? "scale-[1.25] group-hover:drop-shadow-2xl" : ""}
+                        ${app.id === "natuhair" || app.id === "resume" || app.id === "avro" ? "scale-[0.8]" : ""}
+                        ${app.id !== "holystreaks" && app.id !== "natuhair" && app.id !== "stache" && app.id !== "avro" && app.id !== "resume" ? "scale-[1.25] group-hover:drop-shadow-2xl" : ""}
                       `} 
                       sizes="80px"
                     />

@@ -3,11 +3,13 @@
 import { Window } from "../Window";
 import Image from "next/image";
 import { User, Code } from "lucide-react";
+import { useOS } from "@/contexts/OSContext";
 
 export function AboutSite() {
+  const { openApp } = useOS();
   return (
-    <Window id="about-site" defaultWidth={500} defaultHeight={340}>
-      <div className="flex flex-col items-center justify-center h-full w-full p-6 sm:p-8 text-slate-800 dark:text-slate-200 overflow-y-auto">
+    <Window id="about-site" defaultWidth={560} defaultHeight={380}>
+      <div className="flex flex-col items-center justify-center h-full w-full min-w-0 p-4 sm:p-6 text-slate-800 dark:text-slate-200 overflow-y-auto overflow-x-hidden">
         <div className="flex flex-col sm:flex-row w-full items-center gap-6 sm:gap-8 text-center sm:text-left">
           {/* Avatar Area */}
           <div className="flex-shrink-0 flex flex-col items-center">
@@ -24,7 +26,7 @@ export function AboutSite() {
           </div>
 
           {/* Info Area */}
-          <div className="flex flex-col flex-1 items-center sm:items-start">
+          <div className="flex flex-col flex-1 min-w-0 items-center sm:items-start">
             <h1 className="text-2xl sm:text-3xl font-bold mb-1">Alex Lançao</h1>
             <p className="text-sm font-semibold text-blue-500 mb-2">Desenvolvedor Full Stack</p>
             
@@ -33,12 +35,14 @@ export function AboutSite() {
                 <strong>Olá, sou o Alex, Dev Full Stack.</strong> Bem-vindo ao meu portfólio interativo!
               </p>
               <p className="bg-blue-50 dark:bg-blue-900/30 p-2 rounded border border-blue-100 dark:border-blue-800 text-left">
-                🚀 <strong>Dica rápida:</strong> Clique no <strong>Safari</strong> no Dock para ver meu último projeto, ou abra o <strong>Terminal</strong> para ver minhas skills.
+                Comece pelos projetos no Finder ou explore o Connect. No Stache, você pode assistir ao filme interativo que criei para apresentar o produto.
               </p>
             </div>
 
             {/* Buttons */}
-            <div className="flex justify-center sm:justify-start gap-3 w-full">
+            <div className="flex flex-wrap justify-center sm:justify-start gap-2 w-full">
+              <button onClick={() => openApp("finder")} className="rounded-md bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500">Ver projetos</button>
+              <button onClick={() => openApp("natuhair")} className="rounded-md bg-pink-600 px-4 py-2 text-xs font-semibold text-white hover:bg-pink-500">Explorar Connect</button>
               <a 
                 href="https://www.linkedin.com/in/alexlancao/" 
                 target="_blank" 

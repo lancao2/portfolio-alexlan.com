@@ -1,22 +1,25 @@
 "use client";
 
 import { DesktopIcon } from "./DesktopIcon";
+import dynamic from "next/dynamic";
 import { useOS } from "@/contexts/OSContext";
-import { Finder } from "./apps/Finder";
 import { AboutSite } from "./apps/AboutSite";
-import { Preferences } from "./apps/Preferences";
-import { Contacts } from "./apps/Contacts";
-import { Messages } from "./apps/Messages";
-import { Spotify } from "./apps/Spotify";
-import { Terminal } from "./apps/Terminal";
-import { Natuhair } from "./apps/Natuhair";
-import { Safari } from "./apps/Safari";
-import { HolyStreaks } from "./apps/HolyStreaks";
-import { Resume } from "./apps/Resume";
 import { Launchpad } from "./Launchpad";
 
+const Finder = dynamic(() => import("./apps/Finder").then(m => m.Finder));
+const Preferences = dynamic(() => import("./apps/Preferences").then(m => m.Preferences));
+const Contacts = dynamic(() => import("./apps/Contacts").then(m => m.Contacts));
+const Messages = dynamic(() => import("./apps/Messages").then(m => m.Messages));
+const Spotify = dynamic(() => import("./apps/Spotify").then(m => m.Spotify));
+const Terminal = dynamic(() => import("./apps/Terminal").then(m => m.Terminal));
+const Natuhair = dynamic(() => import("./apps/Natuhair").then(m => m.Natuhair));
+const Stache = dynamic(() => import("./apps/Stache").then(m => m.Stache));
+const Safari = dynamic(() => import("./apps/Safari").then(m => m.Safari));
+const HolyStreaks = dynamic(() => import("./apps/HolyStreaks").then(m => m.HolyStreaks));
+const Resume = dynamic(() => import("./apps/Resume").then(m => m.Resume));
+
 export function DesktopEnvironment() {
-  const { focusApp, openApp } = useOS();
+  const { focusApp, openApp, openApps } = useOS();
 
   const desktopItems = [
     { 
@@ -62,17 +65,18 @@ export function DesktopEnvironment() {
         />
       ))}
       
-      <Finder />
+      {openApps.includes("finder") && <Finder />}
       <AboutSite />
-      <Preferences />
-      <Contacts />
-      <Messages />
-      <Spotify />
-      <Terminal />
-      <Natuhair />
-      <Safari />
-      <HolyStreaks />
-      <Resume />
+      {openApps.includes("preferences") && <Preferences />}
+      {openApps.includes("contacts") && <Contacts />}
+      {openApps.includes("messages") && <Messages />}
+      {openApps.includes("spotify") && <Spotify />}
+      {openApps.includes("terminal") && <Terminal />}
+      {openApps.includes("natuhair") && <Natuhair />}
+      {openApps.includes("stache") && <Stache />}
+      {openApps.includes("safari") && <Safari />}
+      {openApps.includes("holystreaks") && <HolyStreaks />}
+      {openApps.includes("resume") && <Resume />}
       
       <Launchpad />
     </div>

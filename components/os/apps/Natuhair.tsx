@@ -1,195 +1,48 @@
 "use client";
 
-import { Window } from "../Window";
-import { Bell, Search, Home, Calendar, Users, FileText, Gift, LayoutDashboard, Megaphone, Info } from "lucide-react";
+import { useState } from "react";
 import Image from "next/image";
+import { ArrowRight, BriefcaseBusiness, Headphones, LayoutDashboard, Search, ShoppingBag, Sparkles, Truck } from "lucide-react";
+import { useOS } from "@/contexts/OSContext";
+import { Window } from "../Window";
+
+const modules = [
+  { id: "visao", title: "Visão geral", icon: LayoutDashboard, summary: "Uma intranet para reunir comunicação e operação da empresa.", details: ["Portal modular para diferentes equipes", "Informações e fluxos em uma interface única", "Integração com dados e sistemas internos"] },
+  { id: "logistica", title: "Logística", icon: Truck, summary: "Acompanhamento do fluxo de entregas e documentos.", details: ["Geração de romaneios", "Acompanhamento de notas fiscais em trânsito", "Controle de saída de fábrica com QR Code"] },
+  { id: "ti", title: "TI", icon: Headphones, summary: "Atendimento interno com histórico e colaboração.", details: ["Gestão de chamados com rastreabilidade", "Trabalho simultâneo entre equipes", "Organização de requisições em um só fluxo"] },
+  { id: "comercial", title: "Comercial", icon: BriefcaseBusiness, summary: "Ferramentas para conectar a equipe comercial à operação.", details: ["Acesso a informações compartilhadas", "Fluxos integrados à plataforma", "Menos dependência de planilhas isoladas"] },
+  { id: "pdv", title: "PDV", icon: ShoppingBag, summary: "Ponto de venda conectado ao ecossistema NatuHair.", details: ["Aplicativo desktop em Tauri e React", "Fluxo de vendas conectado à operação", "Evolução do desconto em folha"] },
+  { id: "stache", title: "Stache", icon: Sparkles, summary: "O Connect no desktop, sempre ao alcance.", details: ["Agenda, mensagens e notificações", "Agentes de IA e busca", "Filme interativo de apresentação"] },
+];
 
 export function Natuhair() {
-  return (
-    <Window id="natuhair" defaultWidth={1100} defaultHeight={750}>
-      <div className="flex h-full w-full bg-[#F5F5F7] text-[#1D1D1F] overflow-hidden font-sans">
-        
-        {/* Sidebar Mock */}
-        <div className="w-[240px] bg-white border-r border-gray-200 flex flex-col shrink-0">
-          <div className="h-16 flex items-center px-6 border-b border-gray-100">
-            <div className="relative w-36 h-10">
-              <Image src="/icons/Logo_NatuhairConnect.svg" alt="Natuhair Logo" fill className="object-contain object-left" />
-            </div>
-          </div>
-          <div className="p-4 flex-1 space-y-1">
-            <div className="flex items-center gap-3 px-3 py-2.5 bg-pink-50 text-pink-700 rounded-lg font-medium cursor-pointer">
-              <Home className="w-5 h-5" /> Início
-            </div>
-            <div className="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 rounded-lg font-medium cursor-pointer">
-              <LayoutDashboard className="w-5 h-5" /> Departamentos
-            </div>
-            <div className="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 rounded-lg font-medium cursor-pointer">
-              <Users className="w-5 h-5" /> Diretório
-            </div>
-            <div className="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 rounded-lg font-medium cursor-pointer">
-              <FileText className="w-5 h-5" /> Documentos
-            </div>
-          </div>
-          <div className="p-4 border-t border-gray-100 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center text-pink-700 font-bold">
-              AL
-            </div>
-            <div className="flex flex-col">
-              <span className="text-sm font-bold">Alex Lançao</span>
-              <span className="text-xs text-gray-500">Desenvolvimento</span>
-            </div>
-          </div>
+  const [active, setActive] = useState("visao");
+  const [query, setQuery] = useState("");
+  const { openApp } = useOS();
+  const selected = modules.find(m => m.id === active) ?? modules[0];
+  const matches = modules.filter(m => `${m.title} ${m.summary} ${m.details.join(" ")}`.toLowerCase().includes(query.toLowerCase()));
+  const Icon = selected.icon;
+
+  return <Window id="natuhair" defaultWidth={1040} defaultHeight={700}>
+    <div className="flex h-full min-h-0 bg-[#f7f7fa] text-slate-900">
+      <aside className="hidden w-52 shrink-0 flex-col border-r border-slate-200 bg-white p-4 sm:flex">
+        <Image src="/icons/Logo_NatuhairConnect.svg" alt="NatuHair Connect" width={164} height={46} className="mb-7 h-auto w-[164px]" />
+        <p className="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Explore o projeto</p>
+        {modules.map(m => <button key={m.id} onClick={() => setActive(m.id)} className={`mb-1 flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium ${active === m.id ? "bg-pink-50 text-pink-700" : "text-slate-600 hover:bg-slate-100"}`}><m.icon size={18} />{m.title}</button>)}
+      </aside>
+      <main className="min-w-0 flex-1 overflow-y-auto p-5 sm:p-8">
+        <div className="mx-auto max-w-3xl">
+          <span className="text-xs font-bold uppercase tracking-[.18em] text-pink-600">Estudo de caso · plataforma corporativa</span>
+          <h1 className="mt-3"><Image src="/icons/Logo_NatuhairConnect.svg" alt="NatuHair Connect" width={246} height={69} className="h-auto max-w-full" /></h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">Idealizei e desenvolvi uma intranet que reúne áreas da empresa em um ecossistema de trabalho. Explore os módulos e o problema que cada um resolve.</p>
+          <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium text-slate-500">{["Next.js", "React", "TypeScript", "Prisma", "SQL"].map(t => <span key={t} className="rounded-full border border-slate-200 bg-white px-3 py-1">{t}</span>)}</div>
+          <label className="mt-7 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 focus-within:border-pink-400"><Search size={18} className="text-slate-400" /><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Busque um módulo ou recurso" className="w-full bg-transparent text-sm outline-none" /></label>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">{matches.map(m => <button key={m.id} onClick={() => setActive(m.id)} className={`rounded-2xl border p-4 text-left transition ${active === m.id ? "border-pink-300 bg-pink-50 shadow-sm" : "border-slate-200 bg-white hover:border-pink-200"}`}><div className="flex items-center gap-2 font-semibold"><m.icon size={19} className="text-pink-600" />{m.title}<ArrowRight size={15} className="ml-auto" /></div><p className="mt-2 text-sm text-slate-600">{m.summary}</p></button>)}</div>
+          {matches.length === 0 && <p className="mt-5 text-sm text-slate-500">Nenhum módulo encontrado.</p>}
+          <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6" aria-live="polite"><div className="flex items-center gap-3"><span className="rounded-xl bg-pink-50 p-3 text-pink-600"><Icon size={24} /></span><div><p className="text-xs font-semibold uppercase tracking-wider text-pink-600">Dentro do Connect</p><h2 className="text-xl font-bold">{selected.title}</h2></div></div><p className="mt-4 text-sm text-slate-600">{selected.summary}</p><ul className="mt-4 space-y-2">{selected.details.map(d => <li key={d} className="flex gap-2 text-sm"><span className="text-pink-600">•</span>{d}</li>)}</ul>{selected.id === "stache" && <button onClick={() => openApp("stache")} className="mt-5 rounded-xl bg-pink-600 px-4 py-2 text-sm font-semibold text-white hover:bg-pink-500">Assistir ao filme do Stache →</button>}</section>
+          <p className="mt-4 text-xs text-slate-500">Demonstração de portfólio com conteúdo ilustrativo. Não acessa dados internos da empresa.</p>
         </div>
-
-        {/* Main Content */}
-        <div className="flex-1 flex flex-col overflow-hidden">
-          {/* Top Header */}
-          <div className="h-16 bg-white flex items-center justify-between px-8 shrink-0">
-            <div className="relative w-96">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input 
-                type="text" 
-                placeholder="Buscar no portal..." 
-                className="w-full pl-10 pr-4 py-2 bg-gray-100 border-none rounded-full text-sm outline-none focus:ring-2 focus:ring-pink-500/20"
-                readOnly
-              />
-            </div>
-            <div className="flex items-center gap-4">
-              <button className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center relative">
-                <Bell className="w-5 h-5 text-gray-600" />
-                <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
-              </button>
-            </div>
-          </div>
-
-          {/* Dashboard Scroll Area */}
-          <div className="flex-1 overflow-y-auto p-8">
-            <div className="max-w-[1200px] mx-auto space-y-8">
-              
-              <header>
-                <h1 className="text-3xl font-bold tracking-tight text-gray-900">Olá, Alex 👋</h1>
-                <p className="text-gray-500 mt-1">Bem-vindo ao preview interativo do Natuhair Connect.</p>
-              </header>
-
-              {/* Portfolio Presentation Alert */}
-              <div className="bg-pink-50 border border-pink-200 rounded-2xl p-5 flex gap-4 items-start shadow-sm">
-                <div className="w-10 h-10 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center shrink-0">
-                  <Info className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-pink-900 text-lg">Sobre este projeto no Portfólio</h3>
-                  <p className="text-pink-800 text-sm mt-1 leading-relaxed">
-                    O <strong>Natuhair Connect</strong> é um portal corporativo real (intranet) com dezenas de módulos operacionais, incluindo Logística, Controle Financeiro, Comercial, Almoxarifado e Help Desk. Esta janela apresenta uma réplica estática da interface principal (Home Page) para fins demonstrativos. No mundo real, a plataforma é conectada a bancos de dados robustos e sistemas ERP, processando fluxos de trabalho e métricas cruciais da empresa.
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                
-                {/* Left Column */}
-                <div className="lg:col-span-8 space-y-8">
-                  
-                  {/* Hero Banner with Background Image */}
-                  <div className="w-full h-[280px] bg-pink-600 rounded-2xl p-8 text-white flex flex-col justify-end relative overflow-hidden shadow-sm">
-                    <Image 
-                      src="/images/BG_loginPage.png" 
-                      alt="Banner Background" 
-                      fill 
-                      className="object-cover opacity-60 mix-blend-overlay"
-                    />
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl"></div>
-                    <div className="relative z-10">
-                      <span className="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold mb-3 border border-white/10">
-                        Comunicado em Destaque
-                      </span>
-                      <h2 className="text-3xl font-bold mb-2 text-white drop-shadow-md">Novo Portal Lançado</h2>
-                      <p className="text-pink-50 max-w-md drop-shadow-md font-medium">
-                        Bem-vindo ao Natuhair Connect! A nova plataforma interna unificada para toda a nossa comunicação corporativa.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Mural */}
-                  <div>
-                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                      <Megaphone className="w-5 h-5 text-pink-600" /> Mural de Comunicados
-                    </h3>
-                    <div className="grid gap-4">
-                      {[1, 2, 3].map((i) => (
-                        <div key={i} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex gap-4">
-                          <div className="w-12 h-12 bg-pink-50 text-pink-600 rounded-xl flex items-center justify-center shrink-0 font-bold">
-                            rh
-                          </div>
-                          <div>
-                            <h4 className="font-bold text-gray-900">Atualização de Benefícios</h4>
-                            <p className="text-gray-600 text-sm mt-1 mb-2 line-clamp-2">
-                              Confira as novas parcerias e descontos exclusivos para colaboradores nas redes cadastradas a partir deste mês.
-                            </p>
-                            <span className="text-xs text-gray-400 font-medium">Há {i * 2} horas</span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right Column */}
-                <div className="lg:col-span-4 space-y-8">
-                  {/* Birthdays */}
-                  <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                    <div className="flex items-center justify-between mb-6">
-                      <h3 className="font-bold text-lg flex items-center gap-2">
-                        <Gift className="w-5 h-5 text-pink-500" /> Aniversariantes
-                      </h3>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-orange-400 p-[2px]">
-                          <div className="w-full h-full bg-white rounded-full border-2 border-white flex items-center justify-center text-xs font-bold text-pink-500">
-                            MA
-                          </div>
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-sm font-bold">Maria Silva</span>
-                          <span className="text-xs text-pink-500 font-medium">Hoje</span>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-500">
-                          JP
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-sm font-bold text-gray-700">João Pedro</span>
-                          <span className="text-xs text-gray-500">Amanhã</span>
-                        </div>
-                      </div>
-                    </div>
-                    <button className="w-full mt-6 py-2 bg-pink-50 text-pink-600 rounded-lg text-sm font-medium hover:bg-pink-100 transition-colors">
-                      Ver todos
-                    </button>
-                  </div>
-
-                  {/* Upcoming Event */}
-                  <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                    <div className="flex items-center justify-between mb-6">
-                      <h3 className="font-bold text-lg flex items-center gap-2">
-                        <Calendar className="w-5 h-5 text-blue-500" /> Próximo Evento
-                      </h3>
-                    </div>
-                    <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
-                      <div className="text-blue-600 font-bold text-sm mb-1">Reunião Geral (Townhall)</div>
-                      <div className="text-blue-900 font-medium text-xs mb-3">Sexta-feira, 15:00</div>
-                      <p className="text-blue-700/80 text-xs">Apresentação dos resultados do trimestre e próximos passos.</p>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </Window>
-  );
+      </main>
+    </div>
+  </Window>;
 }

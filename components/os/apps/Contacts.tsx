@@ -26,7 +26,7 @@ const experiences: Experience[] = [
       "No módulo de TI, implementei Service Management com rastreabilidade completa dos chamados, eliminando a perda de requisições e o uso de planilhas isoladas, e viabilizando trabalho colaborativo simultâneo entre as equipes.",
       "Adicionei ao Connect geração de romaneios e acompanhamento em tempo real de notas fiscais em trânsito, otimizando a rotina do setor logístico.",
       "Expandindo o sistema com controle de saída de fábrica via QR Code, integração fiscal com SEFAZ/NF-e e ponto de venda com desconto em folha.",
-      "Liderei a migração técnica e reformulação do e-commerce B2C (Projeto Avro), aplicando design minimalista para otimizar a jornada de compra do cliente."
+      "Liderei a migração técnica e reformulação do e-commerce B2C da Avro Cosméticos (avrocosmeticos.com.br), um projeto distinto do e-commerce NatuHair, aplicando design minimalista para otimizar a jornada de compra."
     ]
   },
   {
